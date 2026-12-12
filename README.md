@@ -50,42 +50,15 @@ Modern UI remains important—but it must serve usability, not substitute for it
 The skill guides the agent from a feature request through workflow analysis, interaction design, implementation, and evidence-based acceptance. The depth of each stage scales with the scope and risk of the change.
 
 ```mermaid
-flowchart TD
-    A([Feature request or existing UI]) --> B
+flowchart LR
+    A["01 · Understand<br/>Users, goals & workflows"] --> B["02 · Design<br/>Interactions & UX review"]
+    B --> C["03 · Build & test<br/>Modern UI & browser journeys"]
+    C --> D{"04 · UX gate<br/>Independent review"}
+    D -->|Pass| E([UX accepted])
+    D -->|Fail| F[Fix & retest]
+    F --> C
+    F -.->|No progress| G([Blocked])
 
-    subgraph P1["01 · Understand & architect"]
-        B["Identify users, goals and context"] --> C["Analyze journeys and optimize workflows"]
-        C --> D["Define information architecture and reduce cognitive load"]
-    end
-
-    subgraph P2["02 · Design the experience"]
-        E["Define interactions, states and recovery"] --> F["Assess accessibility and human factors"]
-        F --> G{"Pre-implementation review"}
-    end
-
-    subgraph P3["03 · Build & validate"]
-        H["Implement with the design system"] --> I["Engineering self-testing"]
-        I --> J["Real-browser, goal-only journey testing"]
-        J --> K["Independent usability review"]
-    end
-
-    subgraph P4["04 · Accept or remediate"]
-        L{"Applicable UX criteria satisfied?"}
-        M["Fix findings and update tests"]
-        N(["UX accepted"])
-        O(["Escalate · acceptance remains blocked"])
-    end
-
-    D --> E
-    G -->|Ready| H
-    G -->|Revise| C
-    K --> L
-    L -->|Yes| N
-    L -->|No| M
-    M -->|Retest| H
-    M -->|No progress within budget| O
-
-    classDef entry fill:#334155,stroke:#64748b,color:#ffffff
     classDef analysis fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
     classDef design fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
     classDef build fill:#ccfbf1,stroke:#0d9488,color:#134e4a
@@ -93,13 +66,12 @@ flowchart TD
     classDef success fill:#166534,stroke:#15803d,color:#ffffff
     classDef blocked fill:#fee2e2,stroke:#dc2626,color:#991b1b
 
-    class A entry
-    class B,C,D analysis
-    class E,F design
-    class H,I,J,K build
-    class G,L decision
-    class N success
-    class M,O blocked
+    class A analysis
+    class B design
+    class C build
+    class D decision
+    class E success
+    class F,G blocked
 ```
 
 When browser tools or independent reviewers are unavailable, the agent must report the validation gap rather than claim acceptance based on unexecuted tests. The skill defines a process; the host environment determines what can actually be executed and enforced.
